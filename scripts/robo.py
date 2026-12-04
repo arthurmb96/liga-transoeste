@@ -93,13 +93,17 @@ def compacta(js):
     """Reduz a resposta de /time/id/{id}/{rodada} ao que o site usa."""
     if not js or not js.get("atletas"):
         return None
-    at = []
-    for a in js["atletas"]:
-        at.append([a.get("atleta_id"), a.get("apelido"), a.get("posicao_id"), a.get("clube_id"),
-                   a.get("pontos_num"), (a.get("foto") or "").replace("FORMATO", "140x140")])
+    def lista(xs):
+        out = []
+        for a in xs or []:
+            out.append([a.get("atleta_id"), a.get("apelido"), a.get("posicao_id"), a.get("clube_id"),
+                        a.get("pontos_num"), (a.get("foto") or "").replace("FORMATO", "140x140"),
+                        1 if a.get("entrou_em_campo") else 0])
+        return out
     tm = js.get("time") or {}
     return {"pontos": js.get("pontos"), "capitao": js.get("capitao_id"), "esquema": js.get("esquema_id"),
-            "atletas": at, "escudo": tm.get("url_escudo_png"), "nome": tm.get("nome")}
+            "atletas": lista(js["atletas"]), "reservas": lista(js.get("reservas")), "luxo": js.get("reserva_luxo_id"),
+            "escudo": tm.get("url_escudo_png"), "nome": tm.get("nome")}
 
 
 def main():
@@ -139,7 +143,7 @@ def main():
                 continue
             ja = esc[rk].get(str(tid))
             # rodada ao vivo: escalação já gravada não muda; pontos vêm das parciais
-            if ja is not None:
+            if ja is not None and ("reservas" in ja or ja.get("sem_escalacao")):
                 continue
             if feitos >= limite:
                 break
