@@ -52,7 +52,7 @@ section+section{margin-top:28px}
   <div class="wrap">
     <div class="bar"><div class="logo">LT</div><div><b>Liga Transoeste 2026</b><br><span>Central da liga · confronto direto</span></div><div class="div" role="group" aria-label="Divisão"><button data-div="A" class="on">Série A</button><button data-div="B">Série B</button></div></div>
     <nav class="tabs" id="tabs">
-      <a href="#inicio">Início</a><a href="#tabela">Tabela</a><a href="#rodadas">Rodadas</a><a href="#copas">Copas</a><a href="#times">Times</a><a href="#premios">Prêmios</a>
+      <a href="#inicio">Início</a><a href="#tabela">Tabela</a><a href="#rodadas">Rodadas</a><a href="#copas">Copas</a><a href="#times">Times</a><a href="#galeria">Galeria</a><a href="#premios">Prêmios</a>
     </nav>
     <div class="hero" id="hero"></div>
   </div>
@@ -75,6 +75,12 @@ img.b.img{background:none;box-shadow:none;border-radius:0;object-fit:contain;fil
 .rbs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .rb{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 10px}
 .rp{font:800 20px "Barlow Condensed";color:#ff8a7a;width:30px}.rn2{display:grid;min-width:0}.rn2 b{font:700 15px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rn2 small{font-size:11.5px;opacity:.8}
+.ch2.lt{background:var(--card);color:var(--ink);border-color:var(--line)}.ch2.lt .k{color:var(--pitch2)}body .ch2.lt:hover{background:var(--bg)}
+.hi svg{width:42px;height:42px;display:block}
+.yrs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.yr h3{font-size:30px;margin-bottom:6px}.yc{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.yc .ti svg{width:28px;height:36px}.yc .tm .nm{font-weight:700}
+.rk th .ti svg{width:20px;height:26px;display:inline-block;vertical-align:middle}
 .champs{display:grid;gap:10px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .ch2{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px}
 .ch2:hover{background:rgba(0,0,0,.3)}
@@ -324,7 +330,7 @@ lib:`<svg class="bgt" viewBox="0 0 200 300" aria-hidden="true"><defs><linearGrad
 sul:`<svg class="bgt" viewBox="0 0 200 300" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" x2="1"><stop offset="0" stop-color="#5d7ea6"/><stop offset=".5" stop-color="#e6f2ff"/><stop offset="1" stop-color="#4b6a92"/></linearGradient></defs><g opacity=".5"><path d="M100 14c-20 0-30 8-30 20 0 26 14 34 14 58 0 20-18 30-18 52 0 24 18 36 34 36s34-12 34-36c0-22-18-32-18-52 0-24 14-32 14-58 0-12-10-20-30-20z" fill="url(#lg2)"/><path d="M70 34c-18 4-24 22-12 36M130 34c18 4 24 22 12 36" fill="none" stroke="#cfe3ff" stroke-width="6"/><rect x="88" y="194" width="24" height="26" fill="url(#lg2)"/><path d="M62 220h76l8 28H54z" fill="#0b2350"/><rect x="48" y="248" width="104" height="18" rx="3" fill="#081a3d"/></g></svg>`,
 cdb:`<svg class="bgt" viewBox="0 0 200 300" aria-hidden="true"><defs><linearGradient id="lg3" x1="0" x2="1"><stop offset="0" stop-color="#9c7a10"/><stop offset=".5" stop-color="#ffe27a"/><stop offset="1" stop-color="#8a6a0c"/></linearGradient></defs><g opacity=".55"><path d="M40 40h120c0 50-24 92-60 98-36-6-60-48-60-98z" fill="url(#lg3)"/><path d="M40 52C14 52 12 92 46 104M160 52c26 0 28 40-6 52" fill="none" stroke="#f2b705" stroke-width="8"/><ellipse cx="100" cy="40" rx="60" ry="9" fill="#fff1b8"/><path d="M92 136h16l6 40H86z" fill="url(#lg3)"/><circle cx="100" cy="182" r="12" fill="url(#lg3)"/><path d="M60 196h80l12 34H48z" fill="#0a2266"/><rect x="40" y="230" width="120" height="22" rx="3" fill="#061848"/><path d="M60 214h80" stroke="#2e9d4a" stroke-width="5"/></g></svg>`};
 // ---------- histórico (ligado à pessoa; -1 = ex-membro)
-const HIST=[[2021,"br",1,700,7],[2021,"br",2,400,18],[2021,"br",4,200,12],[2021,"cdb",1,450,3],[2021,"cdb",2,150,19],[2021,"lib",2,100,18],
+const HIST=[[2021,"br",3,0,-1],[2021,"lib",1,0,-1],[2021,"br",1,700,7],[2021,"br",2,400,18],[2021,"br",4,200,12],[2021,"cdb",1,450,3],[2021,"cdb",2,150,19],[2021,"lib",2,100,18],
 [2022,"br",1,850,19],[2022,"br",2,500,1],[2022,"br",3,350,2],[2022,"br",4,250,7],[2022,"br",5,150,10],[2022,"br",6,50,18],
 [2022,"cdb",1,700,19],[2022,"cdb",2,400,4],[2022,"cdb",3,100,5],[2022,"cdb",4,50,17],
 [2022,"lib",1,700,-1],[2022,"lib",2,400,19],[2022,"lib",3,100,1],[2022,"lib",4,50,9],
@@ -433,19 +439,66 @@ function heroHome(){
   const rb=`<div class="rbx"><div class="rbh"><span class="rbi" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#c0392b"/><path d="M20 9v18M12 20l8 8 8-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Zona de rebaixamento ${LAST>=TOTAL?"2026":"(parcial)"}</b><small>Os 4 últimos pagam R$ 150 pro churrasco. Em 2026 ninguém cai; a partir de 2027 eles descem pra Série B.</small></div></div><div class="rbs">${bot.map(t=>`<a class="rb" href="#${slug(t.i)}"><span class="rp">${POS[t.i]}º</span>${badge(t.i,"xs")}<span class="rn2"><b>${esc(T[t.i])}</b><small>${esc(M[t.i][0])} · ${t.P} pts · ${t.V}V ${t.E}E ${t.D}D</small></span></a>`).join("")}</div></div>`;
   H.innerHTML=main+`<div class="champs">${others.map(o=>`<a class="ch2" href="#${slug(o.i)}"><span class="ct">${TICON[o.c]}</span><span class="cx"><span class="k">${o.lab}</span><span class="cn">${badge(o.i,"xs")}<b>${esc(T[o.i])}</b></span><small>${esc(M[o.i][0])} · ${o.sub}</small></span></a>`).join("")}</div>`+rb;
 }
-function vInicio(){
-  heroHome();
-  const nr=LAST+1,next=BR.filter(g=>g.r==nr),last=played.filter(g=>g.r==LAST);
-  const sc=last.flatMap(g=>[[g.h,g.hs],[g.a,g.as]]).sort((a,b)=>b[1]-a[1]),big=last.slice().sort((a,b)=>Math.abs(b.hs-b.as)-Math.abs(a.hs-a.as))[0];
+const HICO={
+lider:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f2c200"/><path d="M10 26l2-12 5 6 3-8 3 8 5-6 2 12z" fill="#7a5a00"/></svg>`,
+mito:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#0f7a4a"/><path d="M20 9l3.3 6.8 7.4.9-5.5 5 1.5 7.4L20 25.4l-6.7 3.7 1.5-7.4-5.5-5 7.4-.9z" fill="#fff"/></svg>`,
+craque:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1e88e5"/><circle cx="20" cy="20" r="9" fill="#fff"/><path d="M20 14l4 3-1.5 5h-5L16 17z" fill="#1e3a5f"/></svg>`,
+zona:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#c0392b"/><path d="M20 10v18M13 21l7 7 7-7" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+saiu:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2e9d5b"/><path d="M20 30V12M13 19l7-7 7 7" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+apertada:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#8e44ad"/><circle cx="20" cy="22" r="9" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 22v-5M17 9h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+goleada:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e67e22"/><path d="M16 9c6 4 10 9 6 15 4-1 6-4 5-8 3 4 2 12-7 14-8 1-12-8-7-14 0 3 1 5 3 6-2-5-1-9 0-13z" fill="#fff"/></svg>`,
+zebra:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#222"/><path d="M8 14l24-4M8 21l24-4M8 28l24-4" stroke="#fff" stroke-width="4"/></svg>`};
+function leaderAt(n){return table(BR.filter(g=>g.r<=n))[0].i}
+function highlights(n){
+  const cur=table(BR.filter(g=>g.r<=n)),prev=n>1?table(BR.filter(g=>g.r<n)):null;
+  const pm=t=>{const o={};t.forEach((x,k)=>o[x.i]=k+1);return o},P1=pm(cur),P0=prev?pm(prev):{};
+  const gs=BR.filter(g=>g.r==n&&g.done),out=[];if(!gs.length)return out;
+  const L=cur[0];let k=n,run=0;while(k>=1&&leaderAt(k)==L.i){run++;k--}
+  const L0=prev?prev[0].i:null;
+  out.push({ic:"lider",lab:prev&&L0!=L.i?"Assumiu a liderança":"Líder",i:L.i,sub:prev&&L0!=L.i?`${L.P} pts · passou o ${esc(T[L0])}`:`${L.P} pts · ${run} ${run>1?"rodadas":"rodada"} na ponta`});
+  const sc=gs.flatMap(g=>[[g.h,g.hs],[g.a,g.as]]).sort((a,b)=>b[1]-a[1]);
+  out.push({ic:"mito",lab:"Mito da rodada",i:sc[0][0],sub:`${f2(sc[0][1])} pontos`});
+  if(EX.esc&&EX.esc[n]){let best=null;const by={};for(const tid in EX.esc[n]){const Lp=EX.esc[n][tid];if(!Lp.atletas)continue;for(const a of Lp.atletas){if(a[4]==null)continue;by[a[0]]=(by[a[0]]||0)+1;if(!best||a[4]>best[4])best=a}}
+    if(best){const cl=(EX.clubes[best[3]]||{}),cn=CLUBN[cl.abrev]||cl.nome||"";out.push({ic:"craque",lab:"Craque da rodada",txt:esc(best[1]),sub:`${f2(best[4])} pts · ${esc(cn)} · escalado por ${by[best[0]]} ${by[best[0]]>1?"times":"time"}`})}}
+  if(prev){const z1=cur.slice(-4).map(t=>t.i),z0=prev.slice(-4).map(t=>t.i);
+    z1.filter(i=>!z0.includes(i)).forEach(i=>out.push({ic:"zona",lab:"Entrou na zona",i,sub:`caiu pra ${P1[i]}º (era ${P0[i]}º)`}));
+    z0.filter(i=>!z1.includes(i)).forEach(i=>out.push({ic:"saiu",lab:"Saiu da zona",i,sub:`subiu pra ${P1[i]}º (era ${P0[i]}º)`}));}
+  const wins=gs.map(g=>{const r=gres(g);return r=="E"?null:{w:r=="V"?g.h:g.a,l:r=="V"?g.a:g.h,d:Math.abs(g.hs-g.as),g}}).filter(Boolean);
+  if(wins.length){const ap=wins.slice().sort((a,b)=>a.d-b.d)[0],gl=wins.slice().sort((a,b)=>b.d-a.d)[0];
+    out.push({ic:"apertada",lab:"Vitória mais apertada",i:ap.w,sub:`+${f2(ap.d)} sobre ${esc(T[ap.l])}`});
+    if(gl!==ap)out.push({ic:"goleada",lab:"Maior goleada",i:gl.w,sub:`+${f2(gl.d)} sobre ${esc(T[gl.l])}`});
+    if(prev){const z=wins.map(x=>({...x,gap:P0[x.w]-P0[x.l]})).filter(x=>x.gap>=8).sort((a,b)=>b.gap-a.gap)[0];
+      if(z)out.push({ic:"zebra",lab:"Zebra da rodada",i:z.w,sub:`${P0[z.w]}º venceu o ${P0[z.l]}º (${esc(T[z.l])})`})}}
+  return out;
+}
+const hlCard=(o,lt)=>`<${o.i!=null?`a href="#${slug(o.i)}"`:"div"} class="ch2 hl${lt?" lt":""}"><span class="hi">${HICO[o.ic]}</span><span class="cx"><span class="k">${o.lab}</span><span class="cn">${o.i!=null?badge(o.i,"xs")+`<b>${esc(T[o.i])}</b>`:`<b>${o.txt}</b>`}</span><small>${o.sub}</small></span></${o.i!=null?"a":"div"}>`;
+function vInicio(n){
+  n=Math.min(LAST,Math.max(1,n||LAST));
+  const final=n==TOTAL&&LAST>=TOTAL,hl=highlights(n);
+  if(final)heroHome();
+  else H.innerHTML=`<div class="k" style="color:var(--y);font-weight:700">Destaques da rodada</div><h1 style="font-size:clamp(34px,6vw,52px);margin:2px 0 12px">Rodada ${n}</h1><div class="champs">${hl.map(o=>hlCard(o)).join("")}</div>`;
+  const gs=BR.filter(g=>g.r==n),nx=BR.filter(g=>g.r==n+1).map(g=>({...g,done:false}));
+  const extra=["cdb","lib","sul"].flatMap(k=>[...CUP[k].games.filter(g=>g.r==n).map(g=>({k,g})),...CUP[k].ties.filter(t=>t.r1==n||t.r2==n).map(t=>({k,tie:t}))]);
   const finals=["cdb","lib","sul"].map(k=>({k,t:CUP[k].ties.find(t=>t.ph=="Final")}));
   V.innerHTML=`
-  <section><h2>Como foi a rodada ${LAST}</h2><div class="stats wide">
-    <div class="stat"><span class="sm mut">Mito da rodada</span><b class="num">${f2(sc[0][1])}</b>${tm(sc[0][0],"xs")}</div>
-    <div class="stat"><span class="sm mut">Lanterna da rodada</span><b class="num">${f2(sc.at(-1)[1])}</b>${tm(sc.at(-1)[0],"xs")}</div>
-    <div class="stat"><span class="sm mut">Maior goleada</span><b class="num">+${f2(Math.abs(big.hs-big.as))}</b>${tm(big.hs>big.as?big.h:big.a,"xs")}</div></div>
-    <div class="card" style="margin-top:12px">${last.map(g=>match(g)).join("")}</div></section>
-  ${next.length?`<section><h2>Rodada ${nr} · a última</h2><div class="card">${next.map(g=>match(g,true)).join("")}</div></section>`:""}
-  <section><h2>Finais das copas</h2><div class="ko">${finals.map(({k,t})=>t?`<div><h3>${CUPS[k].name}</h3>${tieHTML(t)}</div>`:"").join("")}</div></section>`;
+  ${final?`<section><h2>Destaques da rodada ${n}</h2><div class="champs">${hl.map(o=>hlCard(o,1)).join("")}</div></section>`:""}
+  <section><h2>Jogos da rodada ${n}</h2><div class="card">${gs.map(g=>match(g)).join("")}</div></section>
+  ${nx.length?`<section><h2>Próxima rodada · ${n+1}</h2><div class="card">${nx.map(g=>match(g,true)).join("")}</div></section>`:""}
+  ${final?`<section><h2>Finais das copas</h2><div class="ko">${finals.map(({k,t})=>t?`<div><h3>${CUPS[k].name}</h3>${tieHTML(t)}</div>`:"").join("")}</div></section>`
+   :extra.length?`<section><h2>Copas nesta rodada</h2><div class="ko">${extra.map(x=>x.tie?`<div><h3>${CUPS[x.k].name} · ${x.tie.ph}</h3>${tieHTML(x.tie)}</div>`:`<div class="card"><h3>${CUPS[x.k].name} · grupo ${x.g.g}</h3>${match(x.g)}</div>`).join("")}</div></section>`:""}
+  <section class="card sm" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label for="vr"><b>Ver o início como ficou na rodada</b></label><select id="vr" style="font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">${Array.from({length:LAST},(_,k)=>`<option value="${k+1}" ${k+1==n?"selected":""}>Rodada ${k+1}${k+1==LAST?" (atual)":""}</option>`).join("")}</select></section>`;
+  document.getElementById("vr").onchange=e=>{location.hash=+e.target.value==LAST?"inicio":"inicio-"+e.target.value};
+}
+function vGaleria(){
+  H.innerHTML=`<div class="k" style="color:var(--y);font-weight:700">Desde 2021</div><h1 style="font-size:clamp(34px,6vw,52px);margin:2px 0 6px">Galeria de campeões</h1><p style="opacity:.85;margin:0">Todos os títulos e prêmios da Liga Transoeste, ano a ano.</p>`;
+  const all=allHist(),yrs=[...new Set(all.map(h=>h.y))].sort((a,b)=>b-a);
+  const nmOf=w=>w<0?`<span class="tm"><span class="b xs" style="--c1:#555;--c2:#999">C1</span><span class="nm">Calado10 MT FC <small class="mut">(ex-membro)</small></span></span>`:tm(w,"xs");
+  const ppl=T.map((_,i)=>{const m=all.filter(h=>h.who==i);return{i,tit:m.filter(h=>h.pos==1&&h.c!="reb"),pod:m.filter(h=>h.v>0).length,tot:m.reduce((a,h)=>a+h.v,0)}}).filter(p=>p.pod>0||p.tot!=0).sort((a,b)=>b.tit.length-a.tit.length||b.tot-a.tot);
+  const cnt=(p,c)=>p.tit.filter(h=>h.c==c).length;
+  V.innerHTML=`<section><h2>Ranking geral</h2><div class="card scroll"><table class="rk"><thead><tr><th>#</th><th class="t">Time</th>${COMPS.map(c=>`<th title="${CN[c]}"><span class="ti">${TICON[c]}</span></th>`).join("")}<th>Títulos</th><th>Pódios</th><th>Prêmios</th></tr></thead><tbody>
+  ${ppl.map((p,k)=>`<tr class="${k<3?"z1":""}"><td class="p">${k+1}</td><td class="t">${tm(p.i,"xs")}</td>${COMPS.map(c=>`<td>${cnt(p,c)||'<span class="mut">–</span>'}</td>`).join("")}<td><b>${p.tit.length}</b></td><td>${p.pod}</td><td class="rn"><b>${brl(p.tot)}</b></td></tr>`).join("")}</tbody></table></div>
+  <p class="sm mut">Ordem: títulos, depois prêmios. Prêmios já descontam multas de rebaixamento.</p></section>
+  <section><h2>Ano a ano</h2><div class="yrs">${yrs.map(y=>{const ys=all.filter(h=>h.y==y);return`<div class="card yr"><h3>${y}</h3>${COMPS.map(c=>{const ch=ys.find(h=>h.c==c&&h.pos==1),vi=ys.find(h=>h.c==c&&h.pos==2);if(!ch)return"";return`<div class="yc"><span class="ti">${TICON[c]}</span><div><div class="sm mut">${CN[c]}</div>${nmOf(ch.who)}${vi?`<div class="sm mut">Vice: ${vi.who<0?"Calado10 MT FC":esc(T[vi.who])}</div>`:""}</div></div>`}).join("")}</div>`}).join("")}</div></section>`;
 }
 let tMode="geral";
 function vTabela(){
@@ -544,7 +597,7 @@ function route(){
   document.querySelectorAll("[data-div]").forEach(x=>x.classList.toggle("on",x.dataset.div==DIV));
   if(DIV=="B"){vSerieB(a);delete document.body.dataset.cup;window.scrollTo(0,0);return}
   if(a=="tabela")vTabela();else if(a=="rodadas"||a=="rodada")vRodada(+b);else if(a=="copas"||a=="copa")vCopa(CUPS[b]?b:"cdb");
-  else if(a=="times")vTimes();else if(a=="time"&&T[+b])vTime(+b);else if(a=="premios")vPremios();else vInicio();
+  else if(a=="times")vTimes();else if(a=="time"&&T[+b])vTime(+b);else if(a=="premios")vPremios();else if(a=="galeria")vGaleria();else vInicio(+b);
   if(a=="copa"||a=="copas")document.body.dataset.cup=CUPS[b]?b:"cdb";else delete document.body.dataset.cup;
   window.scrollTo(0,0);
 }
