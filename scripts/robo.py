@@ -121,7 +121,7 @@ def main():
     if not os.path.exists(clubes_p):
         cl = get("/clubes")
         if cl:
-            save(clubes_p, {k: {"nome": v.get("nome"), "abrev": v.get("abreviacao"),
+            save(clubes_p, {k: {"nome": v.get("nome_fantasia") or v.get("nome"), "abrev": v.get("abreviacao"),
                                 "escudo": (v.get("escudos") or {}).get("60x60")} for k, v in cl.items()})
 
     # rodadas cuja escalação já é pública: com mercado aberto, só as anteriores à atual
