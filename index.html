@@ -246,7 +246,7 @@ body[data-cup=lib] .gj summary{color:#e9c75a}.gr{padding-top:10px;font-weight:60
 footer{padding:30px 0 10px;font-size:13px;color:var(--mut)}
 @media(max-width:600px){.m .s{min-width:96px;font-size:18px}.m .tm,.m .r .tm{flex-direction:column;gap:4px;text-align:center}.m .r{text-align:center}.m .tm .nm{white-space:normal;font-size:13px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.b{width:32px;height:32px;font-size:13px}.hide-s{display:none}}
 </style>
-<footer class="wrap">Dados da planilha da liga de 2026, até a rodada 37 — a rodada 38 aparece como pendente. Escudos provisórios nas cores do clube do sorteio; parciais ao vivo e artes entram nas próximas etapas.</footer>
+<footer class="wrap">Liga Transoeste · resultados de 2026 da planilha da liga (rodadas 1 a 37) e do Cartola (rodada 38). Escalações e parciais atualizadas pelo robô do Cartola.</footer>
 
 <script>
 {
@@ -486,7 +486,7 @@ function vInicio(n){
   ${nx.length?`<section><h2>Próxima rodada · ${n+1}</h2><div class="card">${nx.map(g=>match(g,true)).join("")}</div></section>`:""}
   ${final?`<section><h2>Finais das copas</h2><div class="ko">${finals.map(({k,t})=>t?`<div><h3>${CUPS[k].name}</h3>${tieHTML(t)}</div>`:"").join("")}</div></section>`
    :extra.length?`<section><h2>Copas nesta rodada</h2><div class="ko">${extra.map(x=>x.tie?`<div><h3>${CUPS[x.k].name} · ${x.tie.ph}</h3>${tieHTML(x.tie)}</div>`:`<div class="card"><h3>${CUPS[x.k].name} · grupo ${x.g.g}</h3>${match(x.g)}</div>`).join("")}</div></section>`:""}
-  <section class="card sm" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label for="vr"><b>Ver o início como ficou na rodada</b></label><select id="vr" style="font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">${Array.from({length:LAST},(_,k)=>`<option value="${k+1}" ${k+1==n?"selected":""}>Rodada ${k+1}${k+1==LAST?" (atual)":""}</option>`).join("")}</select></section>`;
+  <section class="card sm" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label for="vr"><b>Ver resumo da rodada</b></label><select id="vr" style="font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">${Array.from({length:LAST},(_,k)=>`<option value="${k+1}" ${k+1==n?"selected":""}>Rodada ${k+1}${k+1==LAST?" (atual)":""}</option>`).join("")}</select></section>`;
   document.getElementById("vr").onchange=e=>{location.hash=+e.target.value==LAST?"inicio":"inicio-"+e.target.value};
 }
 function vGaleria(){
