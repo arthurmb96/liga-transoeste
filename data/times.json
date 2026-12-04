@@ -1,0 +1,142 @@
+[
+ {
+  "idx": 0,
+  "nome": "BBasso FC",
+  "membro": "Basso",
+  "clube_sorteio": "Cruzeiro",
+  "time_id": null
+ },
+ {
+  "idx": 1,
+  "nome": "Barra de Munich7",
+  "membro": "Ian",
+  "clube_sorteio": "Corinthians",
+  "time_id": null
+ },
+ {
+  "idx": 2,
+  "nome": "Doga, o último 10 FC",
+  "membro": "Arthur",
+  "clube_sorteio": "Remo",
+  "time_id": null
+ },
+ {
+  "idx": 3,
+  "nome": "Gota SAF",
+  "membro": "Matheus Ribeiro",
+  "clube_sorteio": "Botafogo",
+  "time_id": null
+ },
+ {
+  "idx": 4,
+  "nome": "Inacramditável FC",
+  "membro": "Acram",
+  "clube_sorteio": "São Paulo",
+  "time_id": null
+ },
+ {
+  "idx": 5,
+  "nome": "Keidy Futebol Clube",
+  "membro": "KEYD",
+  "clube_sorteio": "Athletico-PR",
+  "time_id": null
+ },
+ {
+  "idx": 6,
+  "nome": "LelyNDO F.C",
+  "membro": "Lely",
+  "clube_sorteio": "Mirassol",
+  "time_id": null
+ },
+ {
+  "idx": 7,
+  "nome": "MN Soccer Club",
+  "membro": "Miguel",
+  "clube_sorteio": "Vasco",
+  "time_id": null
+ },
+ {
+  "idx": 8,
+  "nome": "NeTRIKAS FC",
+  "membro": "Netão",
+  "clube_sorteio": "Santos",
+  "time_id": null
+ },
+ {
+  "idx": 9,
+  "nome": "Neybito FC",
+  "membro": "Tobias",
+  "clube_sorteio": "Bahia",
+  "time_id": null
+ },
+ {
+  "idx": 10,
+  "nome": "Poko Crakes F.C.",
+  "membro": "Brunão",
+  "clube_sorteio": "Atlético-MG",
+  "time_id": null
+ },
+ {
+  "idx": 11,
+  "nome": "Ramalheiros FC",
+  "membro": "Thomaz",
+  "clube_sorteio": "Internacional",
+  "time_id": null
+ },
+ {
+  "idx": 12,
+  "nome": "SE Bastos",
+  "membro": "Gabriel Bastos",
+  "clube_sorteio": "Bragantino",
+  "time_id": null
+ },
+ {
+  "idx": 13,
+  "nome": "SHERIFF SPORT CLUB",
+  "membro": "Zambonato",
+  "clube_sorteio": "Grêmio",
+  "time_id": null
+ },
+ {
+  "idx": 14,
+  "nome": "Santistas Iludidos FC",
+  "membro": "João Pedro",
+  "clube_sorteio": "Vitória",
+  "time_id": null
+ },
+ {
+  "idx": 15,
+  "nome": "SeleTimão E.C",
+  "membro": "Patão",
+  "clube_sorteio": "Palmeiras",
+  "time_id": null
+ },
+ {
+  "idx": 16,
+  "nome": "Sport Club Gaybs Paulista",
+  "membro": "Gaybs",
+  "clube_sorteio": "Coritiba",
+  "time_id": null
+ },
+ {
+  "idx": 17,
+  "nome": "Suco de Asfalto",
+  "membro": "Marcão",
+  "clube_sorteio": "Fluminense",
+  "time_id": null
+ },
+ {
+  "idx": 18,
+  "nome": "Tãnensse F.C",
+  "membro": "Caetano",
+  "clube_sorteio": "Flamengo",
+  "time_id": null
+ },
+ {
+  "idx": 19,
+  "nome": "mbapret",
+  "membro": "Marchito",
+  "clube_sorteio": "Chapecoense",
+  "time_id": null
+ }
+]
