@@ -409,7 +409,7 @@ function pitch(i,r){
   const by=k=>at.filter(a=>a[2]==k);
   const def=[...by(2).slice(0,1),...by(3),...by(2).slice(1)];
   return`<div class="pitchw"><div class="ph">${tm(i)}<span class="pt2"><small>${live?"parcial":"total"}</small><b class="num">${f2(total)}</b></span></div>
-  <div class="pitch"><div class="prow">${by(5).map(chip).join("")}</div><div class="prow">${by(4).map(chip).join("")}</div><div class="prow">${def.map(chip).join("")}</div><div class="prow">${by(1).map(chip).join("")}</div></div>
+  <div class="pitch"><div class="prow">${by(5).map(a=>chip(a)).join("")}</div><div class="prow">${by(4).map(a=>chip(a)).join("")}</div><div class="prow">${def.map(a=>chip(a)).join("")}</div><div class="prow">${by(1).map(a=>chip(a)).join("")}</div></div>
   ${L.reservas&&L.reservas.length?`<div class="bench"><span class="bt">Banco</span><div class="prow">${L.reservas.map(a=>chip(a,1)).join("")}</div></div>`:""}
   <div class="pfoot"><span>${ESQ[L.esquema]||""}</span>${by(6).map(a=>`<span>Técnico: <b>${esc(a[1]||"")}</b> ${pts(a,live)==null?"":f2(pts(a,live))}</span>`).join("")}<span>Capitão vale ×${CAP}</span></div></div>`;
 }
