@@ -153,6 +153,8 @@ def main():
             c = compacta(js)
             if c:
                 c["final"] = (st != 2 or r < rodada)
+                if st == 2 and r == rodada:  # foto da escalação no fechamento do mercado: base para saber quem entrou/saiu
+                    c["orig"] = [a[0] for a in c["atletas"]]
             esc[rk][str(tid)] = c if c else {"sem_escalacao": True}
     # rodada que acabou de terminar: atualiza pontos finais (eram parciais)
     if st == 1 and rodada > 1:
@@ -164,6 +166,8 @@ def main():
                 c = compacta(get(f"/time/id/{tid}/{rodada - 1}"))
                 if c:
                     c["final"] = True
+                    if cur.get("orig"):
+                        c["orig"] = cur["orig"]
                     esc[rk][str(tid)] = c
     save(esc_p, esc)
 

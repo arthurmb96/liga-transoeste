@@ -399,6 +399,7 @@ function lineup(i,r){const t=EX.tid[i];return t&&EX.esc&&EX.esc[r]?EX.esc[r][t]|
 function hiddenRound(r){const s=EX.status;return s&&s.temporada==2026&&s.status_mercado==1&&r>=s.rodada_atual}
 function escBtn(g){if(!EX.ok)return"";return`<button class="vesc" data-esc="${g.r},${g.h},${g.a}">Ver escalações</button>`}
 function pts(a,live){const v=live&&EX.par&&EX.par.atletas[a[0]]!=null?EX.par.atletas[a[0]]:a[4];return v==null?null:+v}
+const lxIn0=L=>!!(L.atletas||[]).find(z=>z[0]==L.luxo),lxPos0=L=>{const z=(L.atletas||[]).find(z=>z[0]==L.luxo);return z?z[2]:null};
 function pitch(i,r){
   const L=lineup(i,r);
   if(hiddenRound(r))return`<div class="pitchw"><div class="ph">${tm(i)}</div><div class="pmsg">Escalações liberadas quando o mercado fechar.</div></div>`;
@@ -406,17 +407,23 @@ function pitch(i,r){
   const live=!L.final,at=L.atletas,cap=L.capitao;
   let tot=0;for(const a of at){const p=pts(a,live);if(p!=null&&a[2]!=6||p!=null&&a[2]==6)tot+=(a[0]==cap?p*CAP:p)}
   const total=live?tot:(L.pontos??tot);
-  const SUB=new Set();if(!live&&L.reservas)for(const t of at){if(t.length>6&&t[6]===0&&t[2]!=6){const r=L.reservas.find(z=>z[2]==t[2]&&z[6]===1&&!SUB.has(z[0]));if(r)SUB.add(r[0])}}
+  // quem entrou/saiu: exato quando o robô guardou a escalação no fechamento do mercado (L.orig); senão, dedução pelos dados finais
+  const IN=new Set(),OUT=new Set();
+  if(!live&&L.reservas){
+    if(L.orig){for(const a of at)if(!L.orig.includes(a[0])&&a[0]!=L.luxo)IN.add(a[0]);for(const r of L.reservas)if(L.orig.includes(r[0])&&!(lxIn0(L)&&r[2]==lxPos0(L)))OUT.add(r[0])}
+    else{for(const r of L.reservas){if(r[6]===0&&!(r[2]==lxPos0(L)&&lxIn0(L))){OUT.add(r[0]);const same=at.filter(z=>z[2]==r[2]&&z[0]!=L.luxo);if(same.length==1)IN.add(same[0][0])}}
+      for(const t of at){if(t.length>6&&t[6]===0&&t[2]!=6){const r=L.reservas.find(z=>z[2]==t[2]&&z[6]===1);if(r)IN.add(r[0])}}}}
+  const SUB=IN;
   const lxIn=!!at.find(z=>z[0]==L.luxo),lxPos=lxIn?at.find(z=>z[0]==L.luxo)[2]:null;
   const ARU='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#1fb36b"/><path d="M8 12V4.5M4.8 7.5L8 4.3l3.2 3.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',ARD='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#e2513f"/><path d="M8 4v7.5M4.8 8.5L8 11.7l3.2-3.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const SW=col=>`<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="${col}"/><path d="M4.5 6h6.5M9 4l2 2-2 2M11.5 10H5M7 8l-2 2 2 2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const chip=(a,bn)=>{const p=pts(a,live),c=EX.clubes[a[3]]||{},isLx=a[0]==L.luxo,lxOut=bn&&lxIn&&a[2]==lxPos&&!live,lxEnt=!bn&&isLx&&!live,out=!bn&&a.length>6&&a[6]===0&&!live,inn=bn&&SUB.has(a[0]);
-    const sw=lxEnt||(bn&&isLx)?SW("#e67e22"):lxOut?SW("#e2513f"):"",ar=lxEnt||inn?ARU:lxOut||out?ARD:"",strike=lxOut||out;return`<div class="pl${a[0]==cap?" cap":""}${out?" out":""}${bn?" bn":""}${inn?" in":""}" title="${out?"Não entrou em campo":inn?"Entrou no lugar de um titular":""}"><span class="ft">${a[5]?`<img src="${esc(a[5])}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc((a[1]||"?").slice(0,2))}</i>${a[0]==cap?"<b>C</b>":""}${sw?`<i class="bsw" title="${lxOut?"Substituído pelo reserva de luxo":"Reserva de luxo"}">${sw}</i>`:""}${ar?`<i class="barr" title="${ar==ARU?"Entrou":"Saiu"}">${ar}</i>`:""}</span><span class="pn">${esc(a[1]||"")}</span><span class="pc">${esc(c.abrev||"")} · ${POSN[a[2]]||""}</span><span class="pp ${strike?"st":p==null?"":p<0?"neg":"pos"}">${p==null?"–":f2(a[0]==cap?p*CAP:p)}</span></div>`};
+  const chip=(a,bn)=>{const p=pts(a,live),c=EX.clubes[a[3]]||{},isLx=a[0]==L.luxo,lxOut=bn&&lxIn&&a[2]==lxPos&&!live,lxEnt=!bn&&isLx&&!live,out=(!bn&&a.length>6&&a[6]===0&&!live)||(bn&&OUT.has(a[0])),inn=SUB.has(a[0])&&!(bn&&OUT.has(a[0]));
+    const sw=lxEnt||(bn&&isLx)?SW("#e67e22"):lxOut?SW("#e2513f"):"",ar=lxEnt||inn?ARU:lxOut||out?ARD:"",strike=lxOut||out||(bn&&!live);return`<div class="pl${a[0]==cap?" cap":""}${out?" out":""}${bn?" bn":""}${inn?" in":""}" title="${out?"Não entrou em campo":inn?"Entrou no lugar de um titular":""}"><span class="ft">${a[5]?`<img src="${esc(a[5])}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc((a[1]||"?").slice(0,2))}</i>${a[0]==cap?"<b>C</b>":""}${sw?`<i class="bsw" title="${lxOut?"Substituído pelo reserva de luxo":"Reserva de luxo"}">${sw}</i>`:""}${ar?`<i class="barr" title="${ar==ARU?"Entrou":"Saiu"}">${ar}</i>`:""}</span><span class="pn">${esc(a[1]||"")}</span><span class="pc">${esc(c.abrev||"")} · ${POSN[a[2]]||""}</span><span class="pp ${strike?"st":p==null?"":p<0?"neg":"pos"}">${p==null?"–":f2(a[0]==cap?p*CAP:p)}</span></div>`};
   const by=k=>at.filter(a=>a[2]==k);
   const def=[...by(2).slice(0,1),...by(3),...by(2).slice(1)];
   return`<div class="pitchw"><div class="ph">${tm(i)}<span class="pt2"><small>${live?"parcial":"total"}</small><b class="num">${f2(total)}</b></span></div>
   <div class="pitch"><div class="prow">${by(5).map(a=>chip(a)).join("")}</div><div class="prow">${by(4).map(a=>chip(a)).join("")}</div><div class="prow">${def.map(a=>chip(a)).join("")}</div><div class="prow">${by(1).map(a=>chip(a)).join("")}</div></div>
-  ${L.reservas&&L.reservas.length?`<div class="bench"><span class="bt">Banco</span><div class="prow">${L.reservas.map(a=>chip(a,1)).join("")}</div></div>`:""}
+  ${L.reservas&&L.reservas.length?`<div class="bench"><span class="bt">Banco</span><div class="prow">${L.reservas.slice().sort((p,q)=>[1,2,3,4,5,6].indexOf(p[2])-[1,2,3,4,5,6].indexOf(q[2])).map(a=>chip(a,1)).join("")}</div></div>`:""}
   <div class="pfoot"><span>${ESQ[L.esquema]||""}</span>${by(6).map(a=>`<span>Técnico: <b>${esc(a[1]||"")}</b> ${pts(a,live)==null?"":f2(pts(a,live))}</span>`).join("")}<span>Capitão vale ×${CAP}</span></div></div>`;
 }
 function openEsc(r,h,a){
