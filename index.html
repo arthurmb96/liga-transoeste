@@ -411,7 +411,7 @@ function pitch(i,r){
   const IN=new Set(),OUT=new Set();
   if(!live&&L.reservas){
     if(L.orig){for(const a of at)if(!L.orig.includes(a[0])&&a[0]!=L.luxo)IN.add(a[0]);for(const r of L.reservas)if(L.orig.includes(r[0])&&!(lxIn0(L)&&r[2]==lxPos0(L)))OUT.add(r[0])}
-    else{for(const r of L.reservas){if(r[6]===0&&!(r[2]==lxPos0(L)&&lxIn0(L))){OUT.add(r[0]);const same=at.filter(z=>z[2]==r[2]&&z[0]!=L.luxo);if(same.length==1)IN.add(same[0][0])}}
+    else{for(const r of L.reservas){if(r[6]===0&&r[7]!=null&&!(r[2]==lxPos0(L)&&lxIn0(L))){const ch=at.filter(z=>z[2]==r[2]&&z[0]!=L.luxo&&z[6]===1&&z[7]!=null&&z[7]<r[7]);if(ch.length){OUT.add(r[0]);if(ch.length==1)IN.add(ch[0][0])}}}
       for(const t of at){if(t.length>6&&t[6]===0&&t[2]!=6){const r=L.reservas.find(z=>z[2]==t[2]&&z[6]===1);if(r)IN.add(r[0])}}}}
   const SUB=IN;
   const lxIn=!!at.find(z=>z[0]==L.luxo),lxPos=lxIn?at.find(z=>z[0]==L.luxo)[2]:null;

@@ -98,12 +98,12 @@ def compacta(js):
         for a in xs or []:
             out.append([a.get("atleta_id"), a.get("apelido"), a.get("posicao_id"), a.get("clube_id"),
                         a.get("pontos_num"), (a.get("foto") or "").replace("FORMATO", "140x140"),
-                        1 if a.get("entrou_em_campo") else 0])
+                        1 if a.get("entrou_em_campo") else 0, a.get("preco_num")])
         return out
     tm = js.get("time") or {}
     return {"pontos": js.get("pontos"), "capitao": js.get("capitao_id"), "esquema": js.get("esquema_id"),
             "atletas": lista(js["atletas"]), "reservas": lista(js.get("reservas")), "luxo": js.get("reserva_luxo_id"),
-            "escudo": tm.get("url_escudo_png"), "nome": tm.get("nome")}
+            "escudo": tm.get("url_escudo_png"), "nome": tm.get("nome"), "v": 2}
 
 
 def main():
@@ -143,7 +143,7 @@ def main():
                 continue
             ja = esc[rk].get(str(tid))
             # rodada ao vivo: escalação já gravada não muda; pontos vêm das parciais
-            if ja is not None and ("reservas" in ja or ja.get("sem_escalacao")):
+            if ja is not None and (ja.get("v") == 2 or ja.get("sem_escalacao")):
                 continue
             if feitos >= limite:
                 break
