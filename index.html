@@ -251,6 +251,9 @@ body[data-cup=lib] .gj summary{color:#e9c75a}.gr{padding-top:10px;font-weight:60
 .pn{font:700 12px Inter;margin-top:3px;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px #000}
 .pc{font-size:10px;opacity:.85}.pp{font:700 12px Inter;border-radius:999px;padding:1px 7px;margin-top:2px;background:rgba(0,0,0,.35)}
 .pp.pos{background:#0f7a4a}.pp.neg{background:#c0392b}
+.bench{background:#145c37;padding:8px 6px 10px;border-top:2px dashed rgba(255,255,255,.25)}.bench .bt{display:block;text-align:center;color:#fff;font:700 11px Inter;letter-spacing:.3px;opacity:.85;margin-bottom:4px}
+.pl.bn .ft{width:38px;height:38px}.pl.bn{opacity:.75}.pl.bn.in{opacity:1}.pl.bn.in .ft{border-color:#3fe08f}.pl.out{opacity:.45}
+.ft b.lx{left:-6px;right:auto;background:#8e44ad;color:#fff}
 .pfoot{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:8px 12px;font-size:13px;color:var(--mut)}
 @media(max-width:600px){.pl{width:62px}.ft{width:38px;height:38px}.pn{max-width:62px;font-size:11px}}
 .meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.meter div{height:100%;border-radius:99px}
@@ -401,11 +404,13 @@ function pitch(i,r){
   const live=!L.final,at=L.atletas,cap=L.capitao;
   let tot=0;for(const a of at){const p=pts(a,live);if(p!=null&&a[2]!=6||p!=null&&a[2]==6)tot+=(a[0]==cap?p*CAP:p)}
   const total=live?tot:(L.pontos??tot);
-  const chip=a=>{const p=pts(a,live),c=EX.clubes[a[3]]||{};return`<div class="pl${a[0]==cap?" cap":""}"><span class="ft">${a[5]?`<img src="${esc(a[5])}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc((a[1]||"?").slice(0,2))}</i>${a[0]==cap?"<b>C</b>":""}</span><span class="pn">${esc(a[1]||"")}</span><span class="pc">${esc(c.abrev||"")} · ${POSN[a[2]]||""}</span><span class="pp ${p==null?"":p<0?"neg":"pos"}">${p==null?"–":f2(a[0]==cap?p*CAP:p)}</span></div>`};
+  const SUB=new Set();if(!live&&L.reservas)for(const t of at){if(t.length>6&&t[6]===0&&t[2]!=6){const r=L.reservas.find(z=>z[2]==t[2]&&z[6]===1&&!SUB.has(z[0]));if(r)SUB.add(r[0])}}
+  const chip=(a,bn)=>{const p=pts(a,live),c=EX.clubes[a[3]]||{},out=!bn&&a.length>6&&a[6]===0&&!live,inn=bn&&SUB.has(a[0]);return`<div class="pl${a[0]==cap?" cap":""}${out?" out":""}${bn?" bn":""}${inn?" in":""}" title="${out?"Não entrou em campo":inn?"Entrou no lugar de um titular":""}"><span class="ft">${a[5]?`<img src="${esc(a[5])}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc((a[1]||"?").slice(0,2))}</i>${a[0]==cap?"<b>C</b>":""}${bn&&a[0]==L.luxo?'<b class="lx">L</b>':""}</span><span class="pn">${esc(a[1]||"")}</span><span class="pc">${esc(c.abrev||"")} · ${POSN[a[2]]||""}</span><span class="pp ${p==null?"":p<0?"neg":"pos"}">${p==null?"–":f2(a[0]==cap?p*CAP:p)}</span></div>`};
   const by=k=>at.filter(a=>a[2]==k);
   const def=[...by(2).slice(0,1),...by(3),...by(2).slice(1)];
   return`<div class="pitchw"><div class="ph">${tm(i)}<span class="pt2"><small>${live?"parcial":"total"}</small><b class="num">${f2(total)}</b></span></div>
   <div class="pitch"><div class="prow">${by(5).map(chip).join("")}</div><div class="prow">${by(4).map(chip).join("")}</div><div class="prow">${def.map(chip).join("")}</div><div class="prow">${by(1).map(chip).join("")}</div></div>
+  ${L.reservas&&L.reservas.length?`<div class="bench"><span class="bt">Banco</span><div class="prow">${L.reservas.map(a=>chip(a,1)).join("")}</div></div>`:""}
   <div class="pfoot"><span>${ESQ[L.esquema]||""}</span>${by(6).map(a=>`<span>Técnico: <b>${esc(a[1]||"")}</b> ${pts(a,live)==null?"":f2(pts(a,live))}</span>`).join("")}<span>Capitão vale ×${CAP}</span></div></div>`;
 }
 function openEsc(r,h,a){
