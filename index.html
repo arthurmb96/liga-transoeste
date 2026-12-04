@@ -219,6 +219,11 @@ body[data-cup=lib] .gj summary{color:#e9c75a}.gr{padding-top:10px;font-weight:60
 @media(max-width:600px){.tip{right:auto;left:-120px;min-width:250px}.tip::before{right:auto;left:150px}}
 .ti svg{width:22px;height:29px;display:block}
 @media(max-width:600px){.shelf{width:100%;justify-content:space-around}}
+.acts{grid-column:1/-1;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.acts .vesc{grid-column:auto}
+.abtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font:600 12.5px Inter;min-height:34px;color:var(--mut);cursor:pointer}
+.abtn:hover{color:var(--ink);border-color:var(--pitch2)}.abtn.dk{color:#fff;border-color:rgba(255,255,255,.35);background:rgba(0,0,0,.18)}.abtn.dk:hover{background:rgba(0,0,0,.3)}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.sh h2{margin:0}
+.arow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 6px}.abig{flex:1;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:12px 16px;font:700 15px Inter;background:#25d366;color:#05311a;min-height:46px;cursor:pointer}.abig.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .vesc{grid-column:1/-1;justify-self:center;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font:600 13px Inter;min-height:36px;color:var(--ink)}
 .vesc:hover{border-color:var(--pitch2)}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:12px}.modal[hidden]{display:none}
@@ -301,7 +306,7 @@ function preview(g){
 function match(g,pv){
   const w=g.done?gres(g):"",nh=g.done&&semEsc(g.h,g.r),na=g.done&&semEsc(g.a,g.r);
   const ch=w=="V"?"w":w=="D"?"l":w=="E"?"e":"",ca=w=="D"?"w":w=="V"?"l":w=="E"?"e":"";
-  return `<div class="m"><div class="sd ${ch}">${tm(g.h)}</div><div class="s">${g.done?`<span class="${ch} ${nh?"ne":""}">${f2(g.hs)}</span><em>x</em><span class="${ca} ${na?"ne":""}">${f2(g.as)}</span>${nh||na?`<small class="nel">${nh&&na?"ninguém escalou":"em roxo: não escalou"}${w=="E"?" · empate":""}</small>`:w=="E"?'<small>empate</small>':""}`:'<span class="mut">x</span>'}</div><div class="r sd ${ca}">${tm(g.a)}</div>${pv?`<div class="pv">${preview(g)}</div>`:""}${escBtn(g)}</div>`;
+  return `<div class="m"><div class="sd ${ch}">${tm(g.h)}</div><div class="s">${g.done?`<span class="${ch} ${nh?"ne":""}">${f2(g.hs)}</span><em>x</em><span class="${ca} ${na?"ne":""}">${f2(g.as)}</span>${nh||na?`<small class="nel">${nh&&na?"ninguém escalou":"em roxo: não escalou"}${w=="E"?" · empate":""}</small>`:w=="E"?'<small>empate</small>':""}`:'<span class="mut">x</span>'}</div><div class="r sd ${ca}">${tm(g.a)}</div>${pv?`<div class="pv">${preview(g)}</div>`:""}${EX.ok||g.done?`<div class="acts">${escBtn(g)}${artBtn("jogo",g.r,g.h,g.a)}</div>`:""}</div>`;
 }
 // ---------- copas
 const CUPS={cdb:{name:"Copa do Brasil",q:3,off:7,ph:{15:"Oitavas",19:"Quartas",23:"Semifinal",36:"Final"}},lib:{name:"Libertadores",q:2,off:19,ph:{26:"Quartas",30:"Semifinal",36:"Final"}},sul:{name:"Sul-Americana",q:2,off:25,ph:{32:"Quartas",34:"Semifinal",36:"Final"}}};
@@ -423,6 +428,83 @@ function scout(i){
    ${fb?tile("Clube preferido",esc(cl(fb)),`${fbc} jogadores escalados no ano`):""}
    ${fe?tile("Esquema preferido",ESQ[fe]||"–",`${fec} rodadas`):""}</div><p class="sm mut">Calculado com as escalações gravadas pelo robô do Cartola.</p></section>`;
 }
+
+// ---------- artes para compartilhar (canvas -> PNG)
+const artBtn=(k,...a)=>`<button class="abtn" data-art="${k}:${a.join(",")}" title="Gerar arte para compartilhar"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3M12 4v11M7 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Compartilhar arte</button>`;
+const IMGC={};
+function loadImg(src){if(!src)return Promise.resolve(null);if(IMGC[src])return IMGC[src];return IMGC[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+const svgSrc=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '));
+const FONT='"Barlow Condensed", Inter, sans-serif',FI='Inter, system-ui, sans-serif';
+function cv(W,H){const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0b4d33");g.addColorStop(1,"#0f6a45");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle="rgba(255,255,255,.045)";for(let i=0;i<W;i+=120)x.fillRect(i,0,60,H);
+  x.strokeStyle="rgba(255,255,255,.12)";x.lineWidth=4;x.beginPath();x.arc(W,0,260,0,Math.PI*2);x.stroke();return[c,x]}
+function txt(x,s,X,Y,{size=40,w=700,font=FONT,color="#fff",align="left",max=0}={}){x.textAlign=align;x.fillStyle=color;let f=size;x.font=`${w} ${f}px ${font}`;if(max)while(x.measureText(s).width>max&&f>12){f-=1;x.font=`${w} ${f}px ${font}`}x.fillText(s,X,Y)}
+function rr(x,X,Y,W,H,R,fill){x.beginPath();x.roundRect(X,Y,W,H,R);x.fillStyle=fill;x.fill()}
+function head(x,W,title,sub){rr(x,60,56,76,76,16,"#ffc928");txt(x,"LT",98,111,{size:40,w:800,color:"#0b4d33",align:"center"});
+  txt(x,"LIGA TRANSOESTE",156,92,{size:34,w:800});txt(x,"Cartola FC · temporada 2026",156,126,{size:22,w:500,font:FI,color:"rgba(255,255,255,.75)"});
+  txt(x,title,60,250,{size:104,w:800,max:W-120});if(sub)txt(x,sub,60,300,{size:30,w:500,font:FI,color:"#ffc928",max:W-120})}
+function foot(x,W,H){txt(x,"ligatransoeste.com.br",W/2,H-40,{size:24,w:600,font:FI,color:"rgba(255,255,255,.6)",align:"center"})}
+async function crest(x,i,X,Y,S){const im=await loadImg(ESC[i]);if(im)x.drawImage(im,X,Y,S,S)}
+function pill(x,s,X,Y,W,H,kind){const bg=kind=="w"?"#0f9a5a":kind=="e"?"#ffc928":kind=="l"?"rgba(255,255,255,.10)":"rgba(0,0,0,.25)";rr(x,X,Y,W,H,H/2,bg);txt(x,s,X+W/2,Y+H*0.73,{size:H*0.68,w:800,color:kind=="e"?"#1a1400":kind=="l"?"rgba(255,255,255,.6)":"#fff",align:"center"})}
+async function artRodada(n){
+  const gs=BR.filter(g=>g.r==n),W=1080,H=1460,[c,x]=cv(W,H);head(x,W,`RODADA ${n}`,"Resultados da Série A");
+  let Y=340;for(const g of gs){rr(x,50,Y,W-100,74,18,"rgba(0,0,0,.20)");const w=g.done?gres(g):"";
+    await crest(x,g.h,70,Y+9,56);txt(x,T[g.h],140,Y+48,{size:28,w:700,max:232,font:FI});
+    await crest(x,g.a,W-126,Y+9,56);txt(x,T[g.a],W-140,Y+48,{size:28,w:700,max:232,align:"right",font:FI});
+    const kh=w=="V"?"w":w=="D"?"l":w=="E"?"e":"",ka=w=="D"?"w":w=="V"?"l":w=="E"?"e":"";
+    pill(x,g.done?f2(g.hs):"–",W/2-150,Y+14,136,46,kh);txt(x,"x",W/2,Y+47,{size:26,color:"rgba(255,255,255,.6)",align:"center"});pill(x,g.done?f2(g.as):"–",W/2+14,Y+14,136,46,ka);Y+=84}
+  const hl=highlights(n).filter(o=>["mito","craque","lider"].includes(o.ic)).slice(0,3);let X=50;const cw=(W-100-20*(hl.length-1))/Math.max(1,hl.length);
+  for(const o of hl){rr(x,X,Y+10,cw,140,20,"rgba(0,0,0,.25)");txt(x,o.lab.toUpperCase(),X+22,Y+50,{size:24,w:800,color:"#ffc928",max:cw-40});
+    if(o.i!=null){await crest(x,o.i,X+20,Y+66,50);txt(x,T[o.i],X+80,Y+102,{size:30,w:700,font:FI,max:cw-100})}else txt(x,o.txt.replace(/&[^;]+;/g,""),X+22,Y+102,{size:34,w:800,max:cw-40});
+    txt(x,o.sub.replace(/<[^>]+>|&[^;]+;/g,"").slice(0,40),X+22,Y+134,{size:20,w:500,font:FI,color:"rgba(255,255,255,.75)",max:cw-40});X+=cw+20}
+  foot(x,W,H);return c}
+async function artJogo(r,h,a){
+  const g=BR.find(z=>z.r==r&&z.h==h&&z.a==a),W=1080,H=1080,[c,x]=cv(W,H);head(x,W,g.done?"RESULTADO":"PRÉVIA",`Rodada ${r} · Série A`);
+  const w=g.done?gres(g):"";for(const[i,X]of[[h,270],[a,W-270]]){await crest(x,i,X-120,380,240);txt(x,T[i],X,690,{size:44,w:800,align:"center",max:420});txt(x,`${M[i][0]} · ${POS[i]}º`,X,736,{size:26,w:500,font:FI,align:"center",color:"rgba(255,255,255,.75)"})}
+  if(g.done){pill(x,f2(g.hs),W/2-230,800,210,92,w=="V"?"w":w=="D"?"l":"e");pill(x,f2(g.as),W/2+20,800,210,92,w=="D"?"w":w=="V"?"l":"e");txt(x,"x",W/2,870,{size:44,align:"center",color:"rgba(255,255,255,.6)"});
+    txt(x,w=="E"?"EMPATE":`VITÓRIA DO ${T[w=="V"?h:a].toUpperCase()}`,W/2,960,{size:40,w:800,align:"center",color:"#ffc928",max:W-120})}
+  else txt(x,"x",W/2,520,{size:90,w:800,align:"center",color:"rgba(255,255,255,.7)"});
+  foot(x,W,H);return c}
+async function artTabela(mode){
+  const rows=mode=="t1"?table(BR.filter(g=>g.r<=19)):mode=="t2"?table(BR.filter(g=>g.r>19)):G,W=1080,H=1560,[c,x]=cv(W,H);
+  head(x,W,"CLASSIFICAÇÃO",(mode=="t1"?"1º turno":mode=="t2"?"2º turno":"Geral")+` · após a rodada ${LAST}`);
+  let Y=330;txt(x,"P",700,Y,{size:24,w:700,font:FI,color:"rgba(255,255,255,.6)",align:"center"});txt(x,"V",790,Y,{size:24,w:700,font:FI,color:"rgba(255,255,255,.6)",align:"center"});txt(x,"SALDO",920,Y,{size:24,w:700,font:FI,color:"rgba(255,255,255,.6)",align:"center"});Y+=16;
+  for(let k=0;k<rows.length;k++){const t=rows[k],zc=mode=="t1"?(k<12?"#1fb36b":"#5aa9e6"):mode=="geral"?(k<4?"#ffc928":k<6?"#1fb36b":k>=rows.length-4?"#e2513f":null):null;
+    rr(x,50,Y,W-100,52,12,k%2?"rgba(0,0,0,.12)":"rgba(0,0,0,.22)");if(zc){x.fillStyle=zc;x.fillRect(50,Y,8,52)}
+    txt(x,String(k+1),100,Y+38,{size:32,w:800,align:"center"});await crest(x,t.i,132,Y+6,40);txt(x,T[t.i],186,Y+36,{size:28,w:600,font:FI,max:450});
+    txt(x,String(t.P),700,Y+38,{size:34,w:800,align:"center",color:"#ffc928"});txt(x,String(t.V),790,Y+38,{size:30,w:700,align:"center"});txt(x,f2(t.SG),920,Y+38,{size:30,w:700,align:"center"});Y+=56}
+  foot(x,W,H);return c}
+async function artCampeoes(){
+  const W=1080,H=1350,[c,x]=cv(W,H);head(x,W,"CAMPEÕES 2026","Liga Transoeste · temporada encerrada");
+  const all=allHist().filter(h=>h.y==2026&&h.pos==1&&h.c!="reb"),ord=["br","cdb","lib","sul","top"];let Y=350;
+  for(const k of ord){const h=all.find(z=>z.c==k);if(!h)continue;rr(x,50,Y,W-100,170,24,"rgba(0,0,0,.22)");
+    const tr=await loadImg(svgSrc(TICON[k]));if(tr)x.drawImage(tr,80,Y+18,103,134);
+    txt(x,(k=="top"?"MAIOR PONTUADOR":CN[k].toUpperCase()),220,Y+58,{size:30,w:800,color:"#ffc928"});
+    await crest(x,h.who,220,Y+76,64);txt(x,T[h.who],300,Y+124,{size:46,w:800,max:W-380});txt(x,M[h.who][0],300,Y+156,{size:22,w:500,font:FI,color:"rgba(255,255,255,.75)"});Y+=188}
+  foot(x,W,H);return c}
+async function artCopa(k){
+  const c0=CUP[k],ORD=["Final","3º lugar","Semifinal","Quartas","Oitavas"],ph=ORD.filter(p=>c0.ties.some(t=>t.ph==p)).slice(0,3),W=1080;
+  const n=ph.reduce((a,p)=>a+c0.ties.filter(t=>t.ph==p).length,0),H=Math.max(1080,380+ph.length*70+n*130+80),[c,x]=cv(W,H);head(x,W,CUPS[k].name.toUpperCase(),"Mata-mata · ida, volta e soma");
+  let Y=340;for(const p of ph){txt(x,p.toUpperCase(),60,Y+40,{size:36,w:800,color:"#ffc928"});Y+=60;
+    for(const t of c0.ties.filter(z=>z.ph==p)){rr(x,50,Y,W-100,116,18,"rgba(0,0,0,.22)");const top=t.done?t.w:(t.ah>=t.aa?t.h:t.a);
+      for(const[j,i]of[[0,top],[1,top==t.h?t.a:t.h]]){const yy=Y+14+j*50,sum=i==t.h?t.ah:t.aa,win=t.done&&t.w==i;await crest(x,i,70,yy,40);txt(x,T[i],124,yy+31,{size:28,w:win?800:500,font:FI,max:520,color:win||!t.done?"#fff":"rgba(255,255,255,.6)"});
+        txt(x,t.started?f2(sum):"–",W-80,yy+33,{size:36,w:800,align:"right",color:win?"#3fe08f":"#fff"})}Y+=130}}
+  foot(x,W,H);return c}
+window.LTART={artRodada,artJogo,artTabela,artCampeoes,artCopa};
+async function openArt(k,args){
+  let m=document.getElementById("artm");if(!m){m=document.createElement("div");m.id="artm";m.className="modal";document.body.appendChild(m)}
+  m.innerHTML=`<div class="mbox" style="max-width:560px"><div class="mhd"><h3>Arte para compartilhar</h3><button class="mx">Fechar</button></div><p class="sm mut">Gerando a imagem…</p></div>`;m.hidden=false;
+  const close=()=>{m.hidden=true};m.querySelector(".mx").onclick=close;m.onclick=e=>{if(e.target==m)close()};
+  try{await document.fonts.ready}catch(e){}
+  const c=await({rodada:()=>artRodada(+args[0]),jogo:()=>artJogo(+args[0],+args[1],+args[2]),tabela:()=>artTabela(args[0]||"geral"),campeoes:artCampeoes,copa:()=>artCopa(args[0])}[k])();
+  const blob=await new Promise(r=>c.toBlob(r,"image/png")),url=URL.createObjectURL(blob),name=`liga-transoeste-${k}${args[0]?"-"+args[0]:""}.png`;
+  const file=new File([blob],name,{type:"image/png"}),canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  m.querySelector(".mbox").innerHTML=`<div class="mhd"><h3>Arte para compartilhar</h3><button class="mx">Fechar</button></div><img src="${url}" alt="Prévia da arte" style="width:100%;border-radius:12px;display:block"><div class="arow">${canShare?`<button class="abig" id="ashare">Compartilhar no WhatsApp</button>`:""}<a class="abig ${canShare?"sec":""}" href="${url}" download="${name}">Baixar imagem</a></div><p class="sm mut">${canShare?"No celular, toque em Compartilhar e escolha o WhatsApp.":"No computador, baixe a imagem e arraste para a conversa do WhatsApp Web."}</p>`;
+  m.querySelector(".mx").onclick=close;
+  const sb=m.querySelector("#ashare");if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file],title:"Liga Transoeste"})}catch(e){}};
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-art]");if(b){e.preventDefault();const[k,a]=b.dataset.art.split(":");openArt(k,(a||"").split(",").filter(Boolean))}});
 // ---------- views
 const V=document.getElementById("view"),H=document.getElementById("hero");
 const trophy=`<svg class="trophy" viewBox="0 0 84 96" aria-hidden="true"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".5" stop-color="#ffc928"/><stop offset="1" stop-color="#c58a00"/></linearGradient></defs><path d="M20 8h44v22c0 14-10 26-22 26S20 44 20 30z" fill="url(#tg)"/><path d="M20 14H8c0 14 6 20 14 21M64 14h12c0 14-6 20-14 21" fill="none" stroke="#ffc928" stroke-width="5"/><rect x="37" y="55" width="10" height="16" fill="#c58a00"/><rect x="24" y="71" width="36" height="8" rx="2" fill="url(#tg)"/><rect x="18" y="79" width="48" height="11" rx="3" fill="#7a5a00"/><path d="M30 14v16c0 6 3 11 8 14" fill="none" stroke="#fff6cc" stroke-width="3" opacity=".7"/></svg>`;
@@ -437,7 +519,7 @@ function heroHome(){
   others.push({c:"top",lab:(LAST>=TOTAL?"":"Liderando · ")+"Maior pontuador",i:tp.i,sub:`${f2(tp.GP)} pontos no Brasileirão`});
   const bot=G.slice(-4);
   const rb=`<div class="rbx"><div class="rbh"><span class="rbi" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#c0392b"/><path d="M20 9v18M12 20l8 8 8-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Zona de rebaixamento ${LAST>=TOTAL?"2026":"(parcial)"}</b><small>Os 4 últimos pagam R$ 150 pro churrasco. Em 2026 ninguém cai; a partir de 2027 eles descem pra Série B.</small></div></div><div class="rbs">${bot.map(t=>`<a class="rb" href="#${slug(t.i)}"><span class="rp">${POS[t.i]}º</span>${badge(t.i,"xs")}<span class="rn2"><b>${esc(T[t.i])}</b><small>${esc(M[t.i][0])} · ${t.P} pts · ${t.V}V ${t.E}E ${t.D}D</small></span></a>`).join("")}</div></div>`;
-  H.innerHTML=main+`<div class="champs">${others.map(o=>`<a class="ch2" href="#${slug(o.i)}"><span class="ct">${TICON[o.c]}</span><span class="cx"><span class="k">${o.lab}</span><span class="cn">${badge(o.i,"xs")}<b>${esc(T[o.i])}</b></span><small>${esc(M[o.i][0])} · ${o.sub}</small></span></a>`).join("")}</div>`+rb;
+  H.innerHTML=main+`<div style="margin-top:10px">${artBtn("campeoes").replace('class="abtn"','class="abtn dk"')}</div><div class="champs">${others.map(o=>`<a class="ch2" href="#${slug(o.i)}"><span class="ct">${TICON[o.c]}</span><span class="cx"><span class="k">${o.lab}</span><span class="cn">${badge(o.i,"xs")}<b>${esc(T[o.i])}</b></span><small>${esc(M[o.i][0])} · ${o.sub}</small></span></a>`).join("")}</div>`+rb;
 }
 const HICO={
 lider:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f2c200"/><path d="M10 26l2-12 5 6 3-8 3 8 5-6 2 12z" fill="#7a5a00"/></svg>`,
@@ -476,13 +558,13 @@ function vInicio(n){
   n=Math.min(LAST,Math.max(1,n||LAST));
   const final=n==TOTAL&&LAST>=TOTAL,hl=highlights(n);
   if(final)heroHome();
-  else H.innerHTML=`<div class="k" style="color:var(--y);font-weight:700">Destaques da rodada</div><h1 style="font-size:clamp(34px,6vw,52px);margin:2px 0 12px">Rodada ${n}</h1><div class="champs">${hl.map(o=>hlCard(o)).join("")}</div>`;
+  else H.innerHTML=`<div class="k" style="color:var(--y);font-weight:700">Destaques da rodada</div><h1 style="font-size:clamp(34px,6vw,52px);margin:2px 0 8px">Rodada ${n}</h1>${artBtn("rodada",n).replace('class="abtn"','class="abtn dk"')}<div class="champs">${hl.map(o=>hlCard(o)).join("")}</div>`;
   const gs=BR.filter(g=>g.r==n),nx=BR.filter(g=>g.r==n+1).map(g=>({...g,done:false}));
   const extra=["cdb","lib","sul"].flatMap(k=>[...CUP[k].games.filter(g=>g.r==n).map(g=>({k,g})),...CUP[k].ties.filter(t=>t.r1==n||t.r2==n).map(t=>({k,tie:t}))]);
   const finals=["cdb","lib","sul"].map(k=>({k,t:CUP[k].ties.find(t=>t.ph=="Final")}));
   V.innerHTML=`
   ${final?`<section><h2>Destaques da rodada ${n}</h2><div class="champs">${hl.map(o=>hlCard(o,1)).join("")}</div></section>`:""}
-  <section><h2>Jogos da rodada ${n}</h2><div class="card">${gs.map(g=>match(g)).join("")}</div></section>
+  <section><div class="sh"><h2>Jogos da rodada ${n}</h2>${artBtn("rodada",n)}</div><div class="card">${gs.map(g=>match(g)).join("")}</div></section>
   ${nx.length?`<section><h2>Próxima rodada · ${n+1}</h2><div class="card">${nx.map(g=>match(g,true)).join("")}</div></section>`:""}
   ${final?`<section><h2>Finais das copas</h2><div class="ko">${finals.map(({k,t})=>t?`<div><h3>${CUPS[k].name}</h3>${tieHTML(t)}</div>`:"").join("")}</div></section>`
    :extra.length?`<section><h2>Copas nesta rodada</h2><div class="ko">${extra.map(x=>x.tie?`<div><h3>${CUPS[x.k].name} · ${x.tie.ph}</h3>${tieHTML(x.tie)}</div>`:`<div class="card"><h3>${CUPS[x.k].name} · grupo ${x.g.g}</h3>${match(x.g)}</div>`).join("")}</div></section>`:""}
@@ -506,7 +588,7 @@ function vTabela(){
   const rows=tMode=="geral"?G:table(BR.filter(g=>tMode=="t1"?g.r<=19:g.r>19));
   const z=k=>tMode=="t1"?(k<12?"z2":"z3"):tMode=="geral"?(k<4?"z1":k<6?"z2":k>=rows.length-4?"z4":""):"";
   V.innerHTML=`<div class="seg">${[["geral","Geral"],["t1","1º turno"],["t2","2º turno"]].map(([k,l])=>`<button data-m="${k}" class="${tMode==k?"on":""}">${l}</button>`).join("")}</div>
-  <div class="card scroll"><table><thead><tr><th>#</th><th class="t">Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Saldo</th><th class="hide-s">Pró</th><th>Últimos 5</th></tr></thead><tbody>
+  <div style="margin:-4px 0 10px">${artBtn("tabela",tMode)}</div><div class="card scroll"><table><thead><tr><th>#</th><th class="t">Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Saldo</th><th class="hide-s">Pró</th><th>Últimos 5</th></tr></thead><tbody>
   ${rows.map((t,k)=>`<tr class="${z(k)}"><td class="p">${k+1}</td><td class="t">${tm(t.i,"xs")}</td><td><b>${t.P}</b></td><td>${t.J}</td><td>${t.V}</td><td>${t.E}</td><td>${t.D}</td><td class="rn">${f2(t.SG)}</td><td class="hide-s rn">${f2(t.GP)}</td><td><span class="f">${t.form.slice(-5).map(r=>`<i class="${r}">${r}</i>`).join("")}</span></td></tr>`).join("")}
   </tbody></table></div>
   <div class="legend">${tMode=="geral"?`<span><i style="background:var(--y)"></i>1º–4º: premiação e vaga direta no mata-mata da Copa do Brasil 2027</span><span><i style="background:var(--pitch2)"></i>5º–6º: premiação</span><span><i style="background:var(--loss)"></i>17º–20º: zona de rebaixamento</span>`:tMode=="t1"?`<span><i style="background:var(--pitch2)"></i>1º–12º: Libertadores</span><span><i style="background:#5aa9e6"></i>13º–20º: Sul-Americana</span>`:""}</div>`;
@@ -514,7 +596,7 @@ function vTabela(){
 }
 function vRodada(n){
   n=Math.min(TOTAL,Math.max(1,n||LAST));
-  H.innerHTML=`<h1 style="font-size:clamp(32px,6vw,48px)">Rodada ${n}</h1><p style="opacity:.85;margin:6px 0 0">${n>LAST?"Aguardando as parciais":"Confrontos e placares"}</p>`;
+  H.innerHTML=`<h1 style="font-size:clamp(32px,6vw,48px)">Rodada ${n}</h1><p style="opacity:.85;margin:6px 0 10px">${n>LAST?"Aguardando as parciais":"Confrontos e placares"}</p>${n<=LAST?artBtn("rodada",n).replace('class="abtn"','class="abtn dk"'):""}`;
   const gs=BR.filter(g=>g.r==n),done=gs.filter(g=>g.done),sc=done.flatMap(g=>[[g.h,g.hs],[g.a,g.as]]).sort((a,b)=>b[1]-a[1]);
   const extra=["cdb","lib","sul"].flatMap(k=>[...CUP[k].games.filter(g=>g.r==n).map(g=>({k,g,t:"Fase de grupos · grupo "+g.g})),...CUP[k].ties.filter(t=>t.r1==n||t.r2==n).map(t=>({k,tie:t}))]);
   V.innerHTML=`<div class="chips" id="chips">${Array.from({length:TOTAL},(_,k)=>`<button data-r="${k+1}" class="${k+1==n?"on":""} ${k+1>LAST?"pend":""}" aria-label="Rodada ${k+1}">${k+1}</button>`).join("")}</div>
@@ -529,6 +611,7 @@ function vCopa(k){
   H.innerHTML=CUPART[k]+`<h1 style="font-size:clamp(36px,7vw,58px)">${C.name}</h1><p style="opacity:.85;margin:6px 0 0;max-width:60ch">Fase de grupos: classificam os ${C.q} primeiros de cada grupo. Mata-mata em ida e volta; se a soma empatar, passa quem tem mais pontos pró no Brasileirão.</p>`;
   const ORD=["Final","3º lugar","Semifinal","Quartas","Oitavas"],phases=ORD.filter(p=>c.ties.some(t=>t.ph==p));
   V.innerHTML=`<div class="seg">${Object.keys(CUPS).map(x=>`<button data-c="${x}" class="${x==k?"on":""}">${CUPS[x].name}</button>`).join("")}</div>
+  <div style="margin:-4px 0 6px">${artBtn("copa",k)}</div>
   ${phases.map(p=>`<section><h2>${p}</h2><div class="ko">${c.ties.filter(t=>t.ph==p).map(tieHTML).join("")}</div></section>`).join("")}
   ${k=="cdb"?`<p class="sm mut">Os 4 primeiros do Brasileirão anterior entram direto nas oitavas.</p>`:""}
   <section><h2>Fase de grupos</h2><div class="grid gg">${Object.keys(c.tables).sort().map(g=>{const gs=c.games.filter(x=>x.g==g).sort((x,y)=>x.r-y.r),rs=[...new Set(gs.map(x=>x.r))];return`<div class="card"><h3>Grupo ${g}</h3><div class="scroll"><table><thead><tr><th>#</th><th class="t">Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>Saldo</th><th>Pró</th><th>Forma</th></tr></thead><tbody>${c.tables[g].map((t,i)=>`<tr class="${i<C.q?"z2":""}"><td class="p">${i+1}</td><td class="t">${tm(t.i,"xs")}</td><td><b>${t.P}</b></td><td>${t.J}</td><td>${t.V}</td><td>${t.E}</td><td>${t.D}</td><td class="rn">${f2(t.SG)}</td><td class="rn">${f2(t.GP)}</td><td><span class="f">${t.form.map(r=>`<i class="${r}">${r}</i>`).join("")}</span></td></tr>`).join("")}</tbody></table></div>
