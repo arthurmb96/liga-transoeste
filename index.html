@@ -555,7 +555,7 @@ async function openArt(k,args){
   const file=new File([blob],name,{type:"image/png"}),canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
   m.querySelector(".mbox").innerHTML=`<div class="mhd"><h3>Arte para compartilhar</h3><button class="mx">Fechar</button></div><img src="${url}" alt="Prévia da arte" style="width:100%;border-radius:12px;display:block"><div class="arow">${canShare?`<button class="abig" id="ashare">Compartilhar no WhatsApp</button>`:""}<a class="abig ${canShare?"sec":""}" href="${url}" download="${name}">Baixar imagem</a></div><p class="sm mut">${canShare?"No celular, toque em Compartilhar e escolha o WhatsApp.":"No computador, baixe a imagem e arraste para a conversa do WhatsApp Web."}</p>`;
   m.querySelector(".mx").onclick=close;
-  const sb=m.querySelector("#ashare");if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file],title:"Liga Transoeste"})}catch(e){}};
+  const sb=m.querySelector("#ashare");if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){}};
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-art]");if(b){e.preventDefault();const[k,a]=b.dataset.art.split(":");openArt(k,(a||"").split(",").filter(Boolean))}});
 // ---------- views
