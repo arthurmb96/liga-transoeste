@@ -629,7 +629,7 @@ function vGaleria(){
   H.insertAdjacentHTML("beforeend",`<div style="margin-top:12px">${artDk("galeria")}</div>`);
   const all=allHist(),yrs=[...new Set(all.map(h=>h.y))].sort((a,b)=>b-a);
   const nmOf=w=>w<0?`<span class="tm"><span class="b xs" style="--c1:#555;--c2:#999">C1</span><span class="nm">Calado10 MT FC <small class="mut">(ex-membro)</small></span></span>`:tm(w,"xs");
-  const ppl=T.map((_,i)=>{const m=all.filter(h=>h.who==i);return{i,tit:m.filter(h=>h.pos==1&&h.c!="reb"),pod:m.filter(h=>h.v>0).length,tot:m.reduce((a,h)=>a+h.v,0)}}).filter(p=>p.pod>0||p.tot!=0).sort((a,b)=>b.tit.length-a.tit.length||b.tot-a.tot);
+  const ppl=T.map((_,i)=>{const m=all.filter(h=>h.who==i);return{i,tit:m.filter(h=>h.pos==1&&h.c!="reb"),pod:m.filter(h=>h.v>0).length,tot:m.reduce((a,h)=>a+h.v,0)}}).sort((a,b)=>b.tit.length-a.tit.length||b.tot-a.tot||b.pod-a.pod);
   const cnt=(p,c)=>p.tit.filter(h=>h.c==c).length;
   V.innerHTML=`<section><h2>Ranking geral</h2><div class="card scroll"><table class="rk"><thead><tr><th>#</th><th class="t">Time</th>${COMPS.map(c=>`<th title="${CN[c]}"><span class="ti">${TICON[c]}</span></th>`).join("")}<th>Títulos</th><th>Pódios</th><th>Prêmios</th></tr></thead><tbody>
   ${ppl.map((p,k)=>`<tr class="${k<3?"z1":""}"><td class="p">${k+1}</td><td class="t">${tm(p.i,"xs")}</td>${COMPS.map(c=>`<td>${cnt(p,c)||'<span class="mut">–</span>'}</td>`).join("")}<td><b>${p.tit.length}</b></td><td>${p.pod}</td><td class="rn"><b>${brl(p.tot)}</b></td></tr>`).join("")}</tbody></table></div>
