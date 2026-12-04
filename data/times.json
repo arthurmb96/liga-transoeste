@@ -4,139 +4,159 @@
   "nome": "BBasso FC",
   "membro": "Basso",
   "clube_sorteio": "Cruzeiro",
-  "time_id": null
+  "time_id": 29082952,
+  "slug": "bbasso-fc"
  },
  {
   "idx": 1,
   "nome": "Barra de Munich7",
   "membro": "Ian",
   "clube_sorteio": "Corinthians",
-  "time_id": null
+  "time_id": 10272477,
+  "slug": "barra-de-munich7"
  },
  {
   "idx": 2,
   "nome": "Doga, o último 10 FC",
   "membro": "Arthur",
   "clube_sorteio": "Remo",
-  "time_id": null
+  "time_id": 2509990,
+  "slug": "doga-o-ultimo-10-fc"
  },
  {
   "idx": 3,
   "nome": "Gota SAF",
   "membro": "Matheus Ribeiro",
   "clube_sorteio": "Botafogo",
-  "time_id": null
+  "time_id": 1025017,
+  "slug": "gota-saf"
  },
  {
   "idx": 4,
   "nome": "Inacramditável FC",
   "membro": "Acram",
   "clube_sorteio": "São Paulo",
-  "time_id": null
+  "time_id": 2077819,
+  "slug": "inacramditavel-fc"
  },
  {
   "idx": 5,
   "nome": "Keidy Futebol Clube",
   "membro": "KEYD",
   "clube_sorteio": "Athletico-PR",
-  "time_id": null
+  "time_id": 153254,
+  "slug": "keidy-futebol-clube"
  },
  {
   "idx": 6,
   "nome": "LelyNDO F.C",
   "membro": "Lely",
   "clube_sorteio": "Mirassol",
-  "time_id": null
+  "time_id": 29031278,
+  "slug": "lelyndo-f-c"
  },
  {
   "idx": 7,
   "nome": "MN Soccer Club",
   "membro": "Miguel",
   "clube_sorteio": "Vasco",
-  "time_id": null
+  "time_id": 29091687,
+  "slug": "mn-soccer-club"
  },
  {
   "idx": 8,
   "nome": "NeTRIKAS FC",
   "membro": "Netão",
   "clube_sorteio": "Santos",
-  "time_id": null
+  "time_id": 2491024,
+  "slug": "netrikas-fc"
  },
  {
   "idx": 9,
   "nome": "Neybito FC",
   "membro": "Tobias",
   "clube_sorteio": "Bahia",
-  "time_id": null
+  "time_id": 44810493,
+  "slug": "neybito-fc"
  },
  {
   "idx": 10,
   "nome": "Poko Crakes F.C.",
   "membro": "Brunão",
   "clube_sorteio": "Atlético-MG",
-  "time_id": null
+  "time_id": 8714798,
+  "slug": "poko-crakes-f-c"
  },
  {
   "idx": 11,
   "nome": "Ramalheiros FC",
   "membro": "Thomaz",
   "clube_sorteio": "Internacional",
-  "time_id": null
+  "time_id": 8658310,
+  "slug": "ramalheiros-fc"
  },
  {
   "idx": 12,
   "nome": "SE Bastos",
   "membro": "Gabriel Bastos",
   "clube_sorteio": "Bragantino",
-  "time_id": null
+  "time_id": 3002504,
+  "slug": "se-bastos"
  },
  {
   "idx": 13,
   "nome": "SHERIFF SPORT CLUB",
   "membro": "Zambonato",
   "clube_sorteio": "Grêmio",
-  "time_id": null
+  "time_id": 22164122,
+  "slug": "sheriff-sport-club"
  },
  {
   "idx": 14,
   "nome": "Santistas Iludidos FC",
   "membro": "João Pedro",
   "clube_sorteio": "Vitória",
-  "time_id": null
+  "time_id": 47593926,
+  "slug": "santistas-iludidos-fc"
  },
  {
   "idx": 15,
   "nome": "SeleTimão E.C",
   "membro": "Patão",
   "clube_sorteio": "Palmeiras",
-  "time_id": null
+  "time_id": 2322881,
+  "slug": "seletimao-e-c"
  },
  {
   "idx": 16,
   "nome": "Sport Club Gaybs Paulista",
   "membro": "Gaybs",
   "clube_sorteio": "Coritiba",
-  "time_id": null
+  "time_id": 15133761,
+  "slug": "sport-club-gaybs-paulista"
  },
  {
   "idx": 17,
   "nome": "Suco de Asfalto",
   "membro": "Marcão",
   "clube_sorteio": "Fluminense",
-  "time_id": null
+  "time_id": 29069084,
+  "slug": "suco-de-asfalto"
  },
  {
   "idx": 18,
   "nome": "Tãnensse F.C",
   "membro": "Caetano",
   "clube_sorteio": "Flamengo",
-  "time_id": null
+  "time_id": 2258605,
+  "slug": "tanensse-f-c"
  },
  {
   "idx": 19,
   "nome": "mbapret",
   "membro": "Marchito",
   "clube_sorteio": "Chapecoense",
-  "time_id": null
+  "time_id": 28988433,
+  "slug": "mbapret"
  }
 ]
