@@ -251,6 +251,7 @@ body[data-cup=lib] .gj summary{color:#e9c75a}.gr{padding-top:10px;font-weight:60
 .pn{font:700 12px Inter;margin-top:3px;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px #000}
 .pc{font-size:10px;opacity:.85}.pp{font:700 12px Inter;border-radius:999px;padding:1px 7px;margin-top:2px;background:rgba(0,0,0,.35)}
 .pp.pos{background:#0f7a4a}.pp.neg{background:#c0392b}
+.pnx{background:#6c3fa0;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:7px 10px}
 .bench{background:#145c37;padding:8px 6px 10px;border-top:2px dashed rgba(255,255,255,.25)}.bench .bt{display:block;text-align:center;color:#fff;font:700 11px Inter;letter-spacing:.3px;opacity:.85;margin-bottom:4px}
 .pl.bn .ft{width:38px;height:38px}.pl.bn{opacity:.75}.pl.bn.in{opacity:1}.pl.bn.in .ft{border-color:#3fe08f}.pl.out{opacity:.45}
 .ft b.lx{left:-6px;right:auto;background:#8e44ad;color:#fff}
@@ -409,7 +410,9 @@ function pitch(i,r){
   const total=live?tot:(L.pontos??tot);
   // quem entrou/saiu: exato quando o robô guardou a escalação no fechamento do mercado (L.orig); senão, dedução pelos dados finais
   const IN=new Set(),OUT=new Set();
-  if(!live&&L.reservas){
+  // não escalou: o Cartola repete o time da rodada anterior, sem banco; ninguém saiu nem entrou
+  const PL=r>1?lineup(i,r-1):null,NX=!live&&!(L.reservas&&L.reservas.length)&&!!PL&&PL.atletas&&PL.atletas.length==at.length&&at.every(a=>PL.atletas.some(z=>z[0]==a[0]));
+  if(!live&&!NX&&L.reservas){
     if(L.orig){for(const a of at)if(!L.orig.includes(a[0])&&a[0]!=L.luxo)IN.add(a[0]);for(const r of L.reservas)if(L.orig.includes(r[0])&&!(lxIn0(L)&&r[2]==lxPos0(L)))OUT.add(r[0])}
     else{for(const r of L.reservas){if(r[6]===0&&r[7]!=null&&!(r[2]==lxPos0(L)&&lxIn0(L))){const ch=at.filter(z=>z[2]==r[2]&&z[0]!=L.luxo&&z[6]===1&&z[7]!=null&&z[7]<r[7]);if(ch.length){OUT.add(r[0]);if(ch.length==1)IN.add(ch[0][0])}}}
       for(const t of at){if(t.length>6&&t[6]===0&&t[2]!=6){const r=L.reservas.find(z=>z[2]==t[2]&&z[6]===1);if(r)IN.add(r[0])}}}}
@@ -417,14 +420,14 @@ function pitch(i,r){
   const lxIn=!!at.find(z=>z[0]==L.luxo),lxPos=lxIn?at.find(z=>z[0]==L.luxo)[2]:null;
   const ARU='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#1fb36b"/><path d="M8 12V4.5M4.8 7.5L8 4.3l3.2 3.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',ARD='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#e2513f"/><path d="M8 4v7.5M4.8 8.5L8 11.7l3.2-3.2" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const SW=col=>`<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="${col}"/><path d="M4.5 6h6.5M9 4l2 2-2 2M11.5 10H5M7 8l-2 2 2 2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const chip=(a,bn)=>{const p=pts(a,live),c=EX.clubes[a[3]]||{},isLx=a[0]==L.luxo,lxOut=bn&&lxIn&&a[2]==lxPos&&!live,lxEnt=!bn&&isLx&&!live,out=(!bn&&a.length>6&&a[6]===0&&!live)||(bn&&OUT.has(a[0])),inn=SUB.has(a[0])&&!(bn&&OUT.has(a[0]));
+  const chip=(a,bn)=>{const p=pts(a,live),c=EX.clubes[a[3]]||{},isLx=!NX&&a[0]==L.luxo,lxOut=bn&&lxIn&&a[2]==lxPos&&!live,lxEnt=!bn&&isLx&&!live,out=(!NX&&!bn&&a.length>6&&a[6]===0&&!live)||(bn&&OUT.has(a[0])),inn=SUB.has(a[0])&&!(bn&&OUT.has(a[0]));
     const sw=lxEnt||(bn&&isLx)?SW("#e67e22"):lxOut?SW("#e2513f"):"",ar=lxEnt||inn?ARU:lxOut||out?ARD:"",strike=lxOut||out||(bn&&!live);return`<div class="pl${a[0]==cap?" cap":""}${out?" out":""}${bn?" bn":""}${inn?" in":""}" title="${out?"Não entrou em campo":inn?"Entrou no lugar de um titular":""}"><span class="ft">${a[5]?`<img src="${esc(a[5])}" alt="" loading="lazy" onerror="this.remove()">`:""}<i>${esc((a[1]||"?").slice(0,2))}</i>${a[0]==cap?"<b>C</b>":""}${sw?`<i class="bsw" title="${lxOut?"Substituído pelo reserva de luxo":"Reserva de luxo"}">${sw}</i>`:""}${ar?`<i class="barr" title="${ar==ARU?"Entrou":"Saiu"}">${ar}</i>`:""}</span><span class="pn">${esc(a[1]||"")}</span><span class="pc">${esc(c.abrev||"")} · ${POSN[a[2]]||""}</span><span class="pp ${strike?"st":p==null?"":p<0?"neg":"pos"}">${p==null?"–":f2(a[0]==cap?p*CAP:p)}</span></div>`};
   const by=k=>at.filter(a=>a[2]==k);
   const def=[...by(2).slice(0,1),...by(3),...by(2).slice(1)];
   return`<div class="pitchw"><div class="ph">${tm(i)}<span class="pt2"><small>${live?"parcial":"total"}</small><b class="num">${f2(total)}</b></span></div>
   <div class="pitch"><div class="prow">${by(5).map(a=>chip(a)).join("")}</div><div class="prow">${by(4).map(a=>chip(a)).join("")}</div><div class="prow">${def.map(a=>chip(a)).join("")}</div><div class="prow">${by(1).map(a=>chip(a)).join("")}</div></div>
   ${L.reservas&&L.reservas.length?`<div class="bench"><span class="bt">Banco</span><div class="prow">${L.reservas.slice().sort((p,q)=>[1,2,3,4,5,6].indexOf(p[2])-[1,2,3,4,5,6].indexOf(q[2])).map(a=>chip(a,1)).join("")}</div></div>`:""}
-  <div class="pfoot"><span>${ESQ[L.esquema]||""}</span>${by(6).map(a=>`<span>Técnico: <b>${esc(a[1]||"")}</b> ${pts(a,live)==null?"":f2(pts(a,live))}</span>`).join("")}<span>Capitão vale ×${CAP}</span></div></div>`;
+  ${NX?`<div class="pnx">Não escalou · repetiu o time da rodada ${r-1}</div>`:""}<div class="pfoot"><span>${ESQ[L.esquema]||""}</span>${by(6).map(a=>`<span>Técnico: <b>${esc(a[1]||"")}</b> ${pts(a,live)==null?"":f2(pts(a,live))}</span>`).join("")}<span>Capitão vale ×${CAP}</span></div></div>`;
 }
 function openEsc(r,h,a){
   let m=document.getElementById("escm");if(!m){m=document.createElement("div");m.id="escm";m.className="modal";document.body.appendChild(m)}
