@@ -469,7 +469,7 @@ function rr(x,X,Y,W,H,R,fill){x.beginPath();x.roundRect(X,Y,W,H,R);x.fillStyle=f
 function head(x,W,title,sub){rr(x,60,56,76,76,16,"#ffc928");txt(x,"LT",98,111,{size:40,w:800,color:"#0b4d33",align:"center"});
   txt(x,"LIGA TRANSOESTE",156,92,{size:34,w:800});txt(x,"Cartola FC · temporada 2026",156,126,{size:22,w:500,font:FI,color:"rgba(255,255,255,.75)"});
   txt(x,title,60,250,{size:104,w:800,max:W-120});if(sub)txt(x,sub,60,300,{size:30,w:500,font:FI,color:"#ffc928",max:W-120})}
-function foot(x,W,H){txt(x,"ligatransoeste.com.br",W/2,H-40,{size:24,w:600,font:FI,color:"rgba(255,255,255,.6)",align:"center"})}
+function foot(x,W,H){txt(x,"www.ligatransoeste.com.br",W/2,H-40,{size:24,w:600,font:FI,color:"rgba(255,255,255,.6)",align:"center"})}
 async function crest(x,i,X,Y,S){const im=await loadImg(ESC[i]);if(im)x.drawImage(im,X,Y,S,S)}
 function pill(x,s,X,Y,W,H,kind){const bg=kind=="w"?"#0f9a5a":kind=="e"?"#ffc928":kind=="l"?"rgba(255,255,255,.10)":"rgba(0,0,0,.25)";rr(x,X,Y,W,H,H/2,bg);txt(x,s,X+W/2,Y+H*0.73,{size:H*0.68,w:800,color:kind=="e"?"#1a1400":kind=="l"?"rgba(255,255,255,.6)":"#fff",align:"center"})}
 async function artRodada(n){
@@ -507,6 +507,17 @@ async function artCampeoes(){
     const tr=await loadImg(svgSrc(TICON[k]));if(tr)x.drawImage(tr,80,Y+18,103,134);
     txt(x,(k=="top"?"MAIOR PONTUADOR":CN[k].toUpperCase()),220,Y+58,{size:30,w:800,color:"#ffc928"});
     await crest(x,h.who,220,Y+76,64);txt(x,T[h.who],300,Y+124,{size:46,w:800,max:W-380});txt(x,M[h.who][0],300,Y+156,{size:22,w:500,font:FI,color:"rgba(255,255,255,.75)"});Y+=188}
+  foot(x,W,H);return c}
+async function artRebaixados(){
+  const W=1080,H=1350,[c,x]=cv(W,H),bot=G.slice(-4),fim=LAST>=TOTAL;head(x,W,"ZONA DE REBAIXAMENTO",(fim?"Brasileirão 2026 · classificação final":`Após a rodada ${LAST}`));
+  let Y=345;const ic=await loadImg(svgSrc(HICO.zona));
+  for(const t of bot){rr(x,50,Y,W-100,170,24,"rgba(0,0,0,.24)");x.fillStyle="#e2513f";x.fillRect(50,Y+20,10,130);
+    txt(x,POS[t.i]+"º",130,Y+108,{size:64,w:900,align:"center",color:"#ff7a66"});await crest(x,t.i,200,Y+33,104);
+    txt(x,T[t.i],330,Y+82,{size:44,w:800,max:470});txt(x,M[t.i][0],330,Y+120,{size:26,w:500,font:FI,color:"rgba(255,255,255,.75)"});
+    txt(x,`${t.P} pts · ${t.V} V · saldo ${f2(t.SG)}`,330,Y+154,{size:22,w:600,font:FI,color:"rgba(255,255,255,.6)",max:470});
+    if(ic)x.drawImage(ic,W-150,Y+45,80,80);Y+=188}
+  rr(x,50,Y+6,W-100,150,24,"#c0392b");txt(x,"R$ 150 CADA PRO CHURRASCO",W/2,Y+70,{size:46,w:900,align:"center",max:W-160});
+  txt(x,"Em 2026 ninguém cai. A partir de 2027, os 4 últimos descem pra Série B.",W/2,Y+118,{size:26,w:600,font:FI,align:"center",color:"rgba(255,255,255,.9)",max:W-160});
   foot(x,W,H);return c}
 async function artCopa(k){
   const c0=CUP[k],ORD=["Final","3º lugar","Semifinal","Quartas","Oitavas"],ph=ORD.filter(p=>c0.ties.some(t=>t.ph==p)).slice(0,3),W=1080;
@@ -575,7 +586,7 @@ async function openArt(k,args){
   m.innerHTML=`<div class="mbox" style="max-width:560px"><div class="mhd"><h3>Arte para compartilhar</h3><button class="mx">Fechar</button></div><p class="sm mut">Gerando a imagem…</p></div>`;m.hidden=false;
   const close=()=>{m.hidden=true};m.querySelector(".mx").onclick=close;m.onclick=e=>{if(e.target==m)close()};
   try{await document.fonts.ready}catch(e){}
-  const c=await({rodada:()=>artRodada(+args[0]),jogo:()=>artJogo(+args[0],+args[1],+args[2]),tabela:()=>artTabela(args[0]||"geral"),campeoes:artCampeoes,copa:()=>artCopa(args[0]),time:()=>artTime(+args[0]),galeria:artGaleria,premios:artPremios,grupos:()=>artGrupos(args[0]),escalacao:()=>artEscalacao(+args[0],+args[1],+args[2])}[k])();
+  const c=await({rodada:()=>artRodada(+args[0]),jogo:()=>artJogo(+args[0],+args[1],+args[2]),tabela:()=>artTabela(args[0]||"geral"),campeoes:artCampeoes,rebaixados:artRebaixados,copa:()=>artCopa(args[0]),time:()=>artTime(+args[0]),galeria:artGaleria,premios:artPremios,grupos:()=>artGrupos(args[0]),escalacao:()=>artEscalacao(+args[0],+args[1],+args[2])}[k])();
   const blob=await new Promise(r=>c.toBlob(r,"image/png")),url=URL.createObjectURL(blob),name=`liga-transoeste-${k}${args[0]?"-"+args[0]:""}.png`;
   const file=new File([blob],name,{type:"image/png"}),canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
   m.querySelector(".mbox").innerHTML=`<div class="mhd"><h3>Arte para compartilhar</h3><button class="mx">Fechar</button></div><img src="${url}" alt="Prévia da arte" style="width:100%;border-radius:12px;display:block"><div class="arow">${canShare?`<button class="abig" id="ashare">Compartilhar no WhatsApp</button>`:""}<a class="abig ${canShare?"sec":""}" href="${url}" download="${name}">Baixar imagem</a></div><p class="sm mut">${canShare?"No celular, toque em Compartilhar e escolha o WhatsApp.":"No computador, baixe a imagem e arraste para a conversa do WhatsApp Web."}</p>`;
@@ -596,7 +607,7 @@ function heroHome(){
   const tp=G.slice().sort((a,b)=>b.GP-a.GP)[0];
   others.push({c:"top",lab:(LAST>=TOTAL?"":"Liderando · ")+"Maior pontuador",i:tp.i,sub:`${f2(tp.GP)} pontos no Brasileirão`});
   const bot=G.slice(-4);
-  const rb=`<div class="rbx"><div class="rbh"><span class="rbi" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#c0392b"/><path d="M20 9v18M12 20l8 8 8-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Zona de rebaixamento ${LAST>=TOTAL?"2026":"(parcial)"}</b><small>Os 4 últimos pagam R$ 150 pro churrasco. Em 2026 ninguém cai; a partir de 2027 eles descem pra Série B.</small></div></div><div class="rbs">${bot.map(t=>`<a class="rb" href="#${slug(t.i)}"><span class="rp">${POS[t.i]}º</span>${badge(t.i,"xs")}<span class="rn2"><b>${esc(T[t.i])}</b><small>${esc(M[t.i][0])} · ${t.P} pts · ${t.V}V ${t.E}E ${t.D}D</small></span></a>`).join("")}</div></div>`;
+  const rb=`<div class="rbx"><div class="rbh"><span class="rbi" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#c0392b"/><path d="M20 9v18M12 20l8 8 8-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Zona de rebaixamento ${LAST>=TOTAL?"2026":"(parcial)"}</b><small>Os 4 últimos pagam R$ 150 pro churrasco. Em 2026 ninguém cai; a partir de 2027 eles descem pra Série B.</small></div></div><div style="margin:4px 0 10px">${artDk("rebaixados")}</div><div class="rbs">${bot.map(t=>`<a class="rb" href="#${slug(t.i)}"><span class="rp">${POS[t.i]}º</span>${badge(t.i,"xs")}<span class="rn2"><b>${esc(T[t.i])}</b><small>${esc(M[t.i][0])} · ${t.P} pts · ${t.V}V ${t.E}E ${t.D}D</small></span></a>`).join("")}</div></div>`;
   H.innerHTML=main+`<div style="margin-top:10px">${artBtn("campeoes").replace('class="abtn"','class="abtn dk"')}</div><div class="champs">${others.map(o=>`<a class="ch2" href="#${slug(o.i)}"><span class="ct">${TICON[o.c]}</span><span class="cx"><span class="k">${o.lab}</span><span class="cn">${badge(o.i,"xs")}<b>${esc(T[o.i])}</b></span><small>${esc(M[o.i][0])} · ${o.sub}</small></span></a>`).join("")}</div>`+rb;
 }
 const HICO={
